@@ -1,0 +1,88 @@
+import cv2
+import numpy as np
+import torch
+from ultralytics import YOLO
+from deep_sort_realtime.deepsort_tracker import DeepSort
+
+# Cấu hình
+nguong_tin_cay = 0.5
+kich_thuoc_box_min = 1000
+duong_dan_model = "yolov8n.pt"
+lop_can_theo_doi = 'person'
+thiet_bi = "cuda" if torch.cuda.is_available() else "cpu"
+print(f"Thiết bị đang dùng: {thiet_bi}")
+
+# Load mô hình YOLO
+mo_hinh = YOLO(duong_dan_model).to(thiet_bi)
+ten_lop = mo_hinh.model.names
+
+# Xác định lớp cần theo dõi
+ds_id_theo_doi = None
+if isinstance(lop_can_theo_doi, str):
+    ds_id_theo_doi = [id for id, name in ten_lop.items() if name.lower() == lop_can_theo_doi.lower()]
+elif isinstance(lop_can_theo_doi, list):
+    ds_id_theo_doi = [id for id, name in ten_lop.items() if name.lower() in [x.lower() for x in lop_can_theo_doi]]
+
+# Khởi tạo DeepSort
+bo_theo_doi = DeepSort(max_age=10, max_cosine_distance=0.5, n_init=3)
+
+# Tạo màu cho từng lớp
+mau_sac = np.random.randint(0, 255, (len(ten_lop), 3), dtype=np.uint8)
+
+# Mở camera
+camera = cv2.VideoCapture(0)
+if not camera.isOpened():
+    print("Không thể mở camera!")
+    exit()
+
+# Xử lý từng khung hình
+while True:
+    da_doc, khung_hinh = camera.read()
+    if not da_doc:
+        break
+
+    ket_qua = mo_hinh(khung_hinh)[0]
+    danh_sach_phat_hien = []
+
+    for hop in ket_qua.boxes:
+        x1, y1, x2, y2 = hop.xyxy[0].tolist()
+        tin_cay = float(hop.conf[0])
+        lop_id = int(hop.cls[0])
+
+        if ds_id_theo_doi and lop_id not in ds_id_theo_doi:
+            continue
+        if tin_cay < nguong_tin_cay:
+            continue
+
+        w, h = x2 - x1, y2 - y1
+        if w * h < kich_thuoc_box_min:
+            continue
+
+        danh_sach_phat_hien.append([[x1, y1, w, h], tin_cay, lop_id])
+
+    # Cập nhật DeepSort
+    danh_sach_doi_tuong = bo_theo_doi.update_tracks(danh_sach_phat_hien, frame=khung_hinh)
+
+    for doi_tuong in danh_sach_doi_tuong:
+        if not doi_tuong.is_confirmed():
+            continue
+
+        track_id = doi_tuong.track_id
+        lop_id = doi_tuong.get_det_class()
+        x1, y1, x2, y2 = map(int, doi_tuong.to_ltrb())
+
+        mau = tuple(int(m) for m in mau_sac[lop_id])
+        nhan = f"{ten_lop[lop_id]}-{track_id}"
+
+        cv2.rectangle(khung_hinh, (x1, y1), (x2, y2), mau, 2)
+        (rw, ch), _ = cv2.getTextSize(nhan, cv2.FONT_HERSHEY_PLAIN, 0.7, 1)
+        cv2.rectangle(khung_hinh, (x1, y1), (x1 + rw + 6, y1 + ch + 10), mau, -1)
+        cv2.putText(khung_hinh, nhan, (x1 + 2, y1 + ch + 4),
+                    cv2.FONT_HERSHEY_PLAIN, 0.7, (255, 255, 255), 1)
+
+    cv2.imshow("YOLOv8 + DeepSORT", khung_hinh)
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+camera.release()
+cv2.destroyAllWindows()

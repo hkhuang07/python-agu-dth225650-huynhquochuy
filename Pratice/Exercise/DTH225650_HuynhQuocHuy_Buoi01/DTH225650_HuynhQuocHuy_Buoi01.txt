@@ -1,0 +1,284 @@
+Excercise01--------------------------------------------------+
+
+def NhapN():
+    n = int(input("Enter n: "))
+    return n
+
+def IsSoNguyenTo(k):
+    if k <= 1:
+        return False
+    for i in range (2,k):
+        if k%i == 0:
+            return False
+    return True
+        
+def main():
+
+    var = NhapN()
+
+    if(IsSoNguyenTo(var)):
+
+        print("{0} là số nguyên tố" .format(var))
+
+    else:
+
+        print(f"{var} không là số nguyên tố")
+main()
+
+Excercise02--------------------------------------------------+
+
+def Hour(s):
+    h, d = divmod(s, 3600)
+    return h, d
+
+def Minute(d):
+    m, s = divmod(d, 60)
+    return m, s
+
+
+def main():
+    s = 3740
+    h, d = Hour(s)
+    m, s = Minute(d)
+    print(h, m ,s)
+main()
+
+Excercise03--------------------------------------------------+
+
+def TongChan(n):
+    count = 0
+    for i in range (0,n):
+        if i % 2 == 0:
+            count += i
+    return count
+
+def TongLe(n):
+    count =0
+    for i in range (0,n):
+        if i % 2 != 0:
+            count += i
+    return count
+
+def main():
+    n = 30
+    print(TongChan(n))
+    print(TongLe(n))
+    n = 50
+    print(TongChan(n))
+    print(TongLe(n))
+main()
+
+Excercise04--------------------------------------------------+
+
+def IsDigit(input):
+def Compute(c)->float:
+    if(isinstance(c,int)):
+        f = float((c*9/5)+32)
+    return f
+
+def main():
+    c = int(input("Enter C degree: ")) 
+    f = Compute(c)
+    print("F degree: {}".format(f))
+main()
+
+Excercise05--------------------------------------------------+
+
+def Compute(c):
+    f = float((c*9/5)+32)
+    return f
+
+def main():
+    c = int(input("Enter C degree: "))
+    f = Compute(c)
+    print(f)
+main()
+
+Excercise06--------------------------------------------------+
+def lowCase(c):
+    upalphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    lowalphabet = "abcdefghijklmnopqrstuvwxyz"
+    for i in range (0,25):
+        if c == upalphabet[i]:
+            l = lowalphabet[i]
+    return l
+
+def main():
+    c = str(input("Enter upcase character: "))
+    lowcase = lowCase(c)
+    print(f"Lowcase of {c} is {lowcase}")
+main()
+
+Excercise07--------------------------------------------------+
+
+def ChangeToMeter(s):
+    m = s*1000
+    return m
+
+def main():
+    space = int(input("Enter Space(km): "))
+    m = ChangeToMeter(space)
+    print(f"Changed: {m} meter")
+main()
+
+Excercise08--------------------------------------------------+
+
+def SaveMoney(input):
+    out =int(input/10)
+    return out
+
+def main():
+    inPut = int(input("Enter An's Money: "))
+    outPut = SaveMoney(inPut)
+    print(f"An's Save Money: {outPut}")
+main()
+
+Excercise09--------------------------------------------------+
+
+def Sumscore(m,l,e):
+    s =float(m+l+e)
+    return s
+
+def main():
+    math = int(input("Enter Math score: "))
+    while(math<0):
+        math = int(input("Enter Math score: "))
+    literature = int(input("Ennter Literture score: "))
+    while(literature<0):
+        literature = int(input("Ennter Literture score: "))
+    english = int(input("Enter English score: "))
+    while(english<0):
+        english = int(input("Enter English score: "))
+
+    s = Sumscore(math,literature,english)
+    print(s)
+main()
+
+Excercise10--------------------------------------------------+
+
+def TotalIncome(a,b,c):
+    t = 150000*a + 120000*b + 90000*c 
+    return t
+
+def main():
+    tA = int(input("Enter nmber of tickets A sold: "))
+    tB = int(input("Enter nmber of tickets B sold: "))
+    tC = int(input("Enter nmber of tickets C sold: "))
+    t = TotalIncome(tA,tB,tC)
+    print(t)
+main()
+
+Excercise11--------------------------------------------------+
+
+def comp_area(width, length):
+    area = width * length
+    return area
+
+def main():
+    width = float(input("Please enter the width of the room: "))
+    length = float(input("Please enter the length of the room: "))
+    area = comp_area(width, length)
+    print(f"The area of the room is {area}")   
+main()
+
+Excercise12--------------------------------------------------+
+
+def Compute(x,y):
+     #x^2
+    x = x*x
+    #|y|
+    if(y<0):
+        y=y*(-1)
+    else:
+        y=y
+    
+    if(x>y):
+        print(x)
+    else:
+        print(y)
+
+def main():
+    x = int(input("Enter x: "))
+    y = int(input("Enter y: "))
+    Compute(x,y)
+main()
+
+Excercise13--------------------------------------------------+
+
+def checkX(x):
+    if(x%2!=0):
+        return True
+    else:
+        return False
+    
+def main():
+    x = int(input("Enter x: "))
+    if(checkX(x)==True):
+        print("Có")
+    else:
+        print("Không")
+main()
+
+Excercise14--------------------------------------------------+
+
+def Check(input):
+    n = CountText(input)
+    if(n>=6 and n<=20):
+        print("user hợp lệ")
+    else:
+        print("user không hợp lệ")
+
+def CountText(input):
+    count = 0
+    for i in input:
+        count=count+1
+    return count
+
+def main():
+    user = str(input("Enter Input: "))
+    Check(user)
+main()
+
+Excercise15--------------------------------------------------+
+
+def Compute(h,m):
+    if h>=19 and m >= 30:
+        print("vé tiết kiệm")
+    if h == 9:
+        if m < 30:
+            print("vé bình thường")
+        else:
+            print("vé tiết kiệm")
+    elif h == 19:
+        if m <30:
+            print("vé bình thường")  
+        else:
+            print("vé tiết kiệm")
+    elif h < 9:
+        print("vé bình thường")
+    elif h>9 and h<16:   
+        print("vé tiết kiệm")  
+    elif h>=20:
+        print("vé tiết kiệm")  
+    else:
+        print("vé bình thường")
+         
+
+
+def main():
+    hour = int(input("Hours: "))
+    while(hour < 0 or hour >23):
+        hour = int(input("Hours: "))
+
+    minute = int(input("Minute: "))
+    while(minute <0 or minute >59):
+        minute = int(input("Minute: "))
+    
+    Compute(hour,minute)
+main()
+
++------------------------------------------------------------+
+
+
+
+

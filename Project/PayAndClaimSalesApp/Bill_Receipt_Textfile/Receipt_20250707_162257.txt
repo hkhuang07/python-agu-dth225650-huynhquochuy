@@ -1,0 +1,15 @@
+Drink Order Receipt:
+Date: 2025-07-07 16:22:57
++------------------------+
+UserID:U001
+Table: Takeway
+Date: 2025-07-07 16:21:27
+TotalPrice: 0
+Status: Pending
+UserID:U001
+Table: Takeway
+Date: 2025-07-07 16:22:45
+TotalPrice: 0
+Status: Pending
++------------------------+
+Total: 214000 VND
